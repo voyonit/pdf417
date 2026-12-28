@@ -9,6 +9,14 @@ class PDF417
         assert PDF417::Lib.new(text: '')
       end
 
+      should 'preserve the encoded barcode across garbage collection and regeneration' do
+        barcode = PDF417::Lib.new('12345678901234567890')
+        original = barcode.to_blob
+        GC.start
+        assert_equal original, barcode.to_blob
+        assert_equal PDF417::Lib.encode_text(barcode.text), barcode.codewords
+      end
+
       should 'initialize text' do
         b = PDF417::Lib.new('fred')
         assert_equal 'fred', b.text
