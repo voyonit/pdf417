@@ -103,7 +103,7 @@ static void listInit(pArrayList list) {
 }
 
 static void listFree(pArrayList list) {
-    free(list->array);
+    xfree(list->array);
     list->array = NULL;
 }
 
@@ -113,7 +113,7 @@ static void listAdd(pArrayList list, char type, int start, int end) {
         list->capacity *= 2;
         temp = ALLOC_N(listElement, (list->capacity * sizeof(listElement))); //(pListElement)malloc(list->capacity * sizeof(listElement));
         memcpy(temp, list->array, list->size * sizeof(listElement));
-        free(list->array);
+        xfree(list->array);
         list->array = temp;
     }
     list->array[list->size].type = type;
@@ -160,7 +160,7 @@ void pdf417init(pPdf417param param) {
 
 void pdf417free(pPdf417param param) {
     if (param->outBits != NULL) {
-        free(param->outBits);
+        xfree(param->outBits);
         param->outBits = NULL;
     }
 }
